@@ -52,6 +52,16 @@ Your agent audits its own code, fixes what it introduced, and reports what needs
 
 ---
 
+<div align="center">
+
+## What AutoGuard Does
+
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=19&duration=3000&pause=800&color=6366F1&center=true&vCenter=true&width=800&lines=Audits+every+code+change+before+%22done%22;Finds+null+bugs%2C+error+paths%2C+broken+refs%2C+more;Fixes+its+own+mistakes+automatically;Reports+what+needs+your+decision+honestly;Zero+config.+Zero+ceremony.+Zero+excuses." alt="AutoGuard features"/>
+
+</div>
+
+---
+
 ## The Problem
 
 You asked your AI agent to fix a login bug. It said "done". You shipped it.
