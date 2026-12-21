@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:ef4444,50:8b5cf6,100:6366f1&height=240&section=header&text=AutoGuard&fontSize=90&fontColor=ffffff&fontAlignY=32&desc=Your%20agent%20fixes%20bugs%20you%20didn%27t%20know%20existed&descAlignY=56&descSize=22&animation=fadeIn" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:ef4444,50:8b5cf6,100:6366f1&height=200&section=header&text=AutoGuard&fontSize=72&fontColor=ffffff&fontAlignY=38&desc=Your%20agent%20fixes%20bugs%20you%20didn%27t%20know%20existed&descAlignY=60&descSize=18" width="100%"/>
 
 <br/>
 
@@ -17,51 +17,36 @@
   <img src="https://img.shields.io/github/issues/Daya180407/AutoGuard?style=for-the-badge&color=f59e0b&labelColor=0f172a" alt="Issues"/>
 </a>
 <a href="https://github.com/Daya180407/AutoGuard/releases">
-  <img src="https://img.shields.io/github/v/release/Daya180407/AutoGuard?style=for-the-badge&color=22c55e&labelColor=0f172a&include_prereleases" alt="Latest Release"/>
+  <img src="https://img.shields.io/github/v/release/Daya180407/AutoGuard?style=for-the-badge&color=22c55e&labelColor=0f172a" alt="Latest Release"/>
 </a>
 
 <br/><br/>
 
 <img src="https://img.shields.io/badge/Agent%20Skill-v1.0.0-6366f1?style=for-the-badge&logo=probot&logoColor=white&labelColor=0f172a" alt="Skill Version"/>
 <img src="https://img.shields.io/badge/Works%20With-Claude%20%7C%20Cursor%20%7C%20Copilot%20%7C%20Windsurf-22c55e?style=for-the-badge&labelColor=0f172a" alt="Compatible"/>
-<img src="https://img.shields.io/badge/Language-Agent%20Skill-8b5cf6?style=for-the-badge&labelColor=0f172a" alt="Language"/>
 <img src="https://img.shields.io/badge/PRs-Welcome-ec4899?style=for-the-badge&labelColor=0f172a" alt="PRs Welcome"/>
 
 <br/><br/>
 
-> ### You describe what you want. AutoGuard finds what you missed.
->
-> **Your agent audits its own code, fixes what it introduced, and reports what needs your decision — before it says "done".**
+**You describe what you want. AutoGuard finds what you missed.**
+
+Your agent audits its own code, fixes what it introduced, and reports what needs your decision, before it says "done".
 
 <br/>
 
-<a href="#the-problem"><b>The Problem</b></a> ·
-<a href="#how-it-works"><b>How It Works</b></a> ·
-<a href="#error-categories"><b>Error Categories</b></a> ·
-<a href="#installation"><b>Install</b></a> ·
-<a href="#usage"><b>Usage</b></a> ·
-<a href="#architecture"><b>Architecture</b></a> ·
-<a href="#contributing"><b>Contribute</b></a>
+<a href="#the-problem">The Problem</a> |
+<a href="#how-it-works">How It Works</a> |
+<a href="#error-categories">Error Categories</a> |
+<a href="#installation">Install</a> |
+<a href="#usage">Usage</a> |
+<a href="#architecture">Architecture</a> |
+<a href="#contributing">Contribute</a>
 
-<br/><br/>
+<br/>
 
 <a href="https://www.buymeacoffee.com/daya180407" target="_blank">
   <img src="https://img.shields.io/badge/Buy_me_a_coffee-5F7FFF?style=for-the-badge&logo=buymeacoffee&logoColor=white&labelColor=0f172a" alt="Buy me a coffee"/>
 </a>
-&nbsp;
-<a href="#-quick-start">
-  <img src="https://img.shields.io/badge/Quick_Start-Get_started_in_30s-22c55e?style=for-the-badge&logo=rocket&logoColor=white&labelColor=0f172a" alt="Quick Start"/>
-</a>
-
-</div>
-
----
-
-<div align="center">
-
-## Live Stats
-
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=20&duration=3000&pause=700&color=6366F1&center=true&vCenter=true&width=750&lines=Audits+every+code+change+before+%22done%22;Finds+null+bugs%2C+error+paths%2C+broken+refs%2C+more;Fixes+its+own+mistakes+automatically;Reports+what+needs+your+decision+honestly;Zero+config.+Zero+ceremony.+Zero+excuses." alt="Typing SVG"/>
 
 </div>
 
@@ -72,13 +57,14 @@
 You asked your AI agent to fix a login bug. It said "done". You shipped it.
 
 Three hours later, production is down. Turns out:
-- It didn't set the session cookie
+
+- It did not set the session cookie
 - Empty passwords now return 500 instead of 400
 - A caller in `admin.ts` broke when the function signature changed
 - The new code has an unused import
 - A null check was never added for `user.email`
 
-**Your agent fixed the bug — and quietly introduced five more.**
+**Your agent fixed the bug and quietly introduced five more.**
 
 <table>
 <tr>
@@ -88,33 +74,35 @@ Three hours later, production is down. Turns out:
 <tr>
 <td>
 
-**Turn 1:** "fix the login bug"
+Turn 1: "fix the login bug"
 Agent writes 30 lines of code.
 Says "Done. Login should work now."
 
-**You, later:** "wait, why is production down?"
-**You, debugging:** finds 5 problems
-**You, frustrated:** "why didn't the AI catch this?"
+You, later: "wait, why is production down?"
+You, debugging: finds 5 problems
+You, frustrated: "why did the AI not catch this?"
 
-You had to **ask** for verification you didn't know to ask for. And you don't know what to check — that is the entire problem.
+You had to **ask** for verification you did not know to ask for. And you do not know what to check. That is the entire problem.
 
 </td>
 <td>
 
-**Turn 1:** "fix the login bug"
+Turn 1: "fix the login bug"
 Agent writes 30 lines of code.
-**Silently runs AutoGuard:**
-- Compile check → pass
-- Tests → 1 failing
-- Null check → 1 missing
-- Error path → 1 bad status
-- Caller check → 1 broken
-- Dead code → 1 unused import
 
-**Agent fixes 4, reports 1 for your decision.**
-**Turn 1:** "4 issues found, 4 fixed. 1 needs your call: signature change breaks `admin.ts`."
+Agent silently runs AutoGuard:
+- Compile check: pass
+- Tests: 1 failing
+- Null check: 1 missing
+- Error path: 1 bad status
+- Caller check: 1 broken
+- Dead code: 1 unused import
 
-You did **nothing**. You didn't know what to check. You didn't have to.
+Agent fixes 4, reports 1 for your decision.
+
+Turn 1: "4 issues found, 4 fixed. 1 needs your call: signature change breaks `admin.ts`."
+
+You did **nothing**. You did not know what to check. You did not have to.
 
 </td>
 </tr>
@@ -129,7 +117,7 @@ You did **nothing**. You didn't know what to check. You didn't have to.
 
 AutoGuard is not a linter. It is not a test runner. It is not a static analyzer.
 
-It is a **single `SKILL.md` file** that teaches your agent a new reflex — *audit yourself before claiming victory*.
+It is a **single `SKILL.md` file** that teaches your agent a new reflex: audit yourself before claiming victory.
 
 <div align="center">
 
@@ -166,13 +154,13 @@ flowchart TB
 
 AutoGuard runs up to **3 rounds**. In each round:
 
-1. **Scope** — identify the changed file + its direct callers/importers
-2. **Audit** — check all 8 categories below
-3. **Classify** — auto-fixable vs needs-decision
-4. **Fix** — silently fix what the agent introduced
-5. **Re-verify** — run the checks again
-6. **Loop** — repeat until clean or 3 rounds done
-7. **Report** — user sees only the outcome
+1. **Scope** - identify the changed file and its direct callers or importers
+2. **Audit** - check all 8 categories below
+3. **Classify** - auto-fixable versus needs-decision
+4. **Fix** - silently fix what the agent introduced
+5. **Re-verify** - run the checks again
+6. **Loop** - repeat until clean or 3 rounds done
+7. **Report** - user sees only the outcome
 
 ---
 
@@ -192,16 +180,15 @@ mindmap
     Tests
       Existing tests pass
       New behavior tested
-    Null/Empty
+    Null and Empty
       null, undefined
-      "", 0, []
-      NaN, missing keys
+      empty string, 0, empty array
     Error Paths
       API 500
       File not found
       Network fail
       Permission denied
-    Broken Refs
+    Broken References
       Wrong import path
       Renamed symbol
       Stale file path
@@ -230,49 +217,49 @@ mindmap
 <th align="left" width="30%">Auto-fix policy</th>
 </tr>
 <tr>
-<td><b>1. Compile / Types</b></td>
+<td><b>1. Compile and Types</b></td>
 <td>Does the build pass? Do types match?</td>
-<td>✅ Auto-fix</td>
+<td>Auto-fix</td>
 </tr>
 <tr>
 <td><b>2. Tests</b></td>
 <td>Do existing tests still pass? Is the new behavior covered?</td>
-<td>⚠️ Fix if it broke them; new tests are optional</td>
+<td>Fix if it broke them; new tests are optional</td>
 </tr>
 <tr>
-<td><b>3. Null / Empty</b></td>
-<td>What happens with null, undefined, "", 0, [], NaN?</td>
-<td>✅ Auto-fix (obvious guards only)</td>
+<td><b>3. Null and Empty</b></td>
+<td>What happens with null, undefined, empty string, 0, empty array, NaN?</td>
+<td>Auto-fix (obvious guards only)</td>
 </tr>
 <tr>
 <td><b>4. Error Paths</b></td>
 <td>What if the API returns 500? File missing? Network fails?</td>
-<td>✅ Auto-fix (basic handling)</td>
+<td>Auto-fix (basic handling)</td>
 </tr>
 <tr>
 <td><b>5. Broken References</b></td>
 <td>Any import, file path, or symbol wrong?</td>
-<td>✅ Auto-fix</td>
+<td>Auto-fix</td>
 </tr>
 <tr>
 <td><b>6. Sibling Callers</b></td>
 <td>Will any direct caller break?</td>
-<td>⚠️ Fix if behavior preserved; report if signature changed</td>
+<td>Fix if behavior preserved; report if signature changed</td>
 </tr>
 <tr>
 <td><b>7. Dead Code</b></td>
 <td>Did the agent leave unused imports, vars, or files?</td>
-<td>✅ Auto-fix (only for code the agent added)</td>
+<td>Auto-fix (only for code the agent added)</td>
 </tr>
 <tr>
 <td><b>8. API Contract</b></td>
 <td>Did a public signature, return type, or behavior change?</td>
-<td>❌ Report + ask user</td>
+<td>Report and ask user</td>
 </tr>
 </table>
 
 > **Note**
-> There is a 9th "silent" category: **Security basics** (SQL injection, XSS, hardcoded secrets). AutoGuard **reports** these but never auto-fixes — they need human judgment.
+> There is a 9th "silent" category: **Security basics** (SQL injection, XSS, hardcoded secrets). AutoGuard **reports** these but never auto-fixes. They need human judgment.
 
 ---
 
@@ -280,28 +267,28 @@ mindmap
 
 AutoGuard's golden rule:
 
-> ### *"Fix what you introduced. Report what you found."*
+> ### "Fix what you introduced. Report what you found."
 
 | Situation | Auto-fix? | Why |
 |---|---|---|
-| Compile error the agent introduced | ✅ Yes | It's the agent's own mess |
-| Null check missing from new code | ✅ Yes | Obvious guard |
-| Unused import the agent added | ✅ Yes | Clean up your own mess |
-| Broken import path | ✅ Yes | Simply wrong |
-| Test written by agent is failing | ✅ Yes | Agent wrote it, agent fixes it |
-| Agent predicted a bug from its own change | ✅ Yes | Self-caught before user sees it |
-| Existing user bug discovered | ❌ No — report | Not agent's place |
-| Public API signature change | ❌ No — ask | Needs user consent |
-| Adding a new dependency | ❌ No — ask | Needs user consent |
-| Security issue found | ❌ No — report | Needs human review |
-| Style/formatting mismatch | ❌ No — skip | User didn't ask for it |
+| Compile error the agent introduced | Yes | It is the agent's own mess |
+| Null check missing from new code | Yes | Obvious guard |
+| Unused import the agent added | Yes | Clean up your own mess |
+| Broken import path | Yes | Simply wrong |
+| Test written by agent is failing | Yes | Agent wrote it, agent fixes it |
+| Agent predicted a bug from its own change | Yes | Self-caught before user sees it |
+| Existing user bug discovered | No - report | Not agent's place |
+| Public API signature change | No - ask | Needs user consent |
+| Adding a new dependency | No - ask | Needs user consent |
+| Security issue found | No - report | Needs human review |
+| Style or formatting mismatch | No - skip | User did not ask for it |
 
-### Why this policy?
+### Why this policy
 
-- **Autonomy without risk** — the agent fixes only what it broke
-- **No surprises** — the user's code is never silently modified
-- **Honesty first** — unresolved issues are reported, never hidden
-- **Fast by default** — most common fixes need zero user input
+- **Autonomy without risk** - the agent fixes only what it broke
+- **No surprises** - the user's code is never silently modified
+- **Honesty first** - unresolved issues are reported, never hidden
+- **Fast by default** - most common fixes need zero user input
 
 ---
 
@@ -323,17 +310,17 @@ AutoGuard is not infinite. It stops.
 <tr>
 <td>Max files touched</td>
 <td><b>10</b></td>
-<td>Stop and report — scope is too big</td>
+<td>Stop and report. Scope is too big</td>
 </tr>
 <tr>
-<td>Max new code added (auto-fix)</td>
+<td>Max new code added by auto-fix</td>
 <td><b>50 lines</b></td>
-<td>Stop and ask — bigger changes need consent</td>
+<td>Stop and ask. Bigger changes need consent</td>
 </tr>
 <tr>
 <td>Timeout per audit round</td>
 <td><b>2 minutes</b></td>
-<td>Report what's done, mark rest as unknown</td>
+<td>Report what is done, mark rest as unknown</td>
 </tr>
 </table>
 
@@ -365,30 +352,30 @@ graph LR
 
 </div>
 
-### What's in scope
+### What is in scope
 
 | In scope | Why |
 |---|---|
 | The file the agent changed | Obviously |
-| Files that import the changed file | They'll break if the signature changes |
+| Files that import the changed file | They will break if the signature changes |
 | Files the changed file imports | A change might break assumptions there |
 | Same-module sibling files | Convention may be violated |
 | Config files the change depends on | e.g. `package.json`, `tsconfig.json` |
 
-### What's out of scope
+### What is out of scope
 
 - Unrelated files in the repo
 - Unchanged modules
 - Whole-repo refactors
-- "While we're here" cleanups
+- "While we are here" cleanups
 
-**This is a feature, not a limitation.** Small scope = fast = less risk.
+This is a feature, not a limitation. Small scope means fast and less risk.
 
 ---
 
 ## Installation
 
-### Option 1 — One-liner (recommended)
+### Option 1 - One-liner (recommended)
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Daya180407/AutoGuard/main/install.sh | bash
@@ -403,82 +390,77 @@ This copies `SKILL.md` into the right folder for your agent:
 | Windsurf | `~/.windsurf/skills/autoguard/SKILL.md` |
 | GitHub Copilot Workspace | `.github/skills/autoguard/SKILL.md` |
 
-### Option 2 — Manual install
+### Option 2 - Manual install
 
 ```bash
-# Clone the skill
 git clone https://github.com/Daya180407/AutoGuard.git
-
-# Copy into your agent's skills directory
 mkdir -p ~/.claude/skills/autoguard
 cp AutoGuard/SKILL.md ~/.claude/skills/autoguard/
 ```
 
-### Option 3 — Install both skills together
+### Option 3 - Install both skills together
 
 If you already use [ChatPruner](https://github.com/Daya180407/ChatPruner), install both in one command:
 
 ```bash
-# ChatPruner + AutoGuard — the full "context + code" toolkit
 curl -fsSL https://raw.githubusercontent.com/Daya180407/AutoGuard/main/install.sh | bash -s -- --with-chatpruner
 ```
 
 ---
 
-## Quick Start
+## Usage
 
 After install, **do nothing**.
 
 AutoGuard triggers automatically when the agent changes code. Just talk to your agent normally.
 
-### What you'll see
+### What you will see
 
-**Bad:** *"I fixed the login bug. The changes are in `login.ts`."* (no proof)
+**Without AutoGuard:** "I fixed the login bug. The changes are in `login.ts`." (no proof)
 
-**Good with AutoGuard:**
+**With AutoGuard:**
+
 ```text
-Audited login.ts — 4 issues found, 4 fixed. Tests pass. Nothing pending.
+Audited login.ts - 4 issues found, 4 fixed. Tests pass. Nothing pending.
 ```
 
-**Good with a decision needed:**
+**With AutoGuard and a decision needed:**
+
 ```text
-Audited login.ts — 5 issues found, 4 fixed, 1 needs your decision.
+Audited login.ts - 5 issues found, 4 fixed, 1 needs your decision.
 
 Fixed:
-1. Missing null check on user.email — added guard
-2. Unused import 'crypto' — removed
-3. Login success didn't set session cookie — added
-4. Login DB failure returned 500 — now returns 503 with message
+1. Missing null check on user.email - added guard
+2. Unused import 'crypto' - removed
+3. Login success did not set session cookie - added
+4. Login DB failure returned 500 - now returns 503 with message
 
 Needs your decision:
-1. Login() signature changed (user: User → user: User | null).
+1. Login() signature changed (user: User to user: User or null).
    One caller in admin.ts still passes non-null. Fix the caller or
    revert the signature?
 ```
 
-That's it. User only reads the outcome — not the process.
-
----
-
-## Usage
+That is it. User only reads the outcome, not the process.
 
 ### When AutoGuard activates
 
 | Trigger | Behavior |
 |---|---|
 | Agent writes or edits code | Full audit (all 8 categories) |
-| Agent is about to say "done" / "fixed" / "complete" | Quick check (categories 1, 2, 3) |
+| Agent is about to say "done", "fixed", or "complete" | Quick check (categories 1, 2, 3) |
 | User says "audit", "verify", "check" | Full audit |
-| Trivial change (typo, comment, rename) | Skip — zero ceremony |
+| Trivial change (typo, comment, rename) | Skip. Zero ceremony |
 | Pure Q&A, no code change | Skip |
 
 ### Explicit triggers
 
 Say any of these in your prompt:
-- `"audit this"` — full audit
-- `"verify before done"` — quick check
-- `"check my work"` — full audit
-- `"don't say done yet"` — full audit before any completion claim
+
+- `"audit this"` - full audit
+- `"verify before done"` - quick check
+- `"check my work"` - full audit
+- `"don't say done yet"` - full audit before any completion claim
 
 ### When it stays out of the way
 
@@ -490,38 +472,39 @@ Say any of these in your prompt:
 
 ## Example Walkthrough
 
-Real scenario: user asks for a login bug fix. User doesn't know what to check.
+Real scenario: user asks for a login bug fix. User does not know what to check.
 
 ```text
 User: "fix the auth bug in login.ts"
 
-Agent: (writes 30 lines of code)
-       (runs AutoGuard silently)
+Agent: writes 30 lines of code
+       runs AutoGuard silently
 
-Round 1 — 6 questions checked:
-  Compile:     ✅ pass
-  Tests:       ❌ 1 failing (auth.test.ts:42 — expects 401, got 500)
-  Null:        ❌ empty password → 500 (should be 400)
-  Error paths: ❌ DB down → 500 (should be 503)
-  Callers:     ✅ admin.ts compatible
-  Dead code:   ❌ unused import 'crypto'
+Round 1 - 6 questions checked:
+  Compile:      pass
+  Tests:        1 failing (auth.test.ts:42 expects 401, got 500)
+  Null:         empty password returns 500 (should be 400)
+  Error paths:  DB down returns 500 (should be 503)
+  Callers:      admin.ts compatible
+  Dead code:    unused import 'crypto'
 
-  → 4 issues found, all auto-fixable. Fixing. Round 2.
+  4 issues found, all auto-fixable. Fixing. Round 2.
 
-Round 2 — re-verify:
-  Tests:       ✅ pass (26/26)
-  Null:        ✅ fixed — returns 400
-  Error paths: ✅ fixed — returns 503
-  Dead code:   ✅ fixed
+Round 2 - re-verify:
+  Tests:        pass (26/26)
+  Null:         fixed - returns 400
+  Error paths:  fixed - returns 503
+  Dead code:    fixed
 
-  → All clear. Reporting.
+  All clear. Reporting.
 
-Round 3 — skip (nothing left to check)
+Round 3 - skip (nothing left to check)
 
 User sees:
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Audited login.ts — 4 issues found, 4 fixed. Tests pass. Nothing pending.
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+--------------------------------------------------------
+Audited login.ts - 4 issues found, 4 fixed.
+Tests pass. Nothing pending.
+--------------------------------------------------------
 
 Total user interaction: zero.
 Total agent extra work: 2 audit rounds, 4 fixes.
@@ -531,21 +514,21 @@ Total agent extra work: 2 audit rounds, 4 fixes.
 
 ## Report Format
 
-Two modes — user picks in `.autoguard.toml` (default: detailed).
+Two modes. User picks in `.autoguard.toml`. Default is detailed.
 
 ### Detailed mode (default)
 
 ```text
-Audited login.ts — 5 issues found, 4 fixed, 1 needs your decision.
+Audited login.ts - 5 issues found, 4 fixed, 1 needs your decision.
 
 Fixed:
-1. Missing null check on user.email — added guard
-2. Unused import 'crypto' — removed
-3. Login success didn't set session cookie — added
-4. Login DB failure returned 500 — now returns 503 with message
+1. Missing null check on user.email - added guard
+2. Unused import 'crypto' - removed
+3. Login success did not set session cookie - added
+4. Login DB failure returned 500 - now returns 503 with message
 
 Needs your decision:
-1. Login() signature changed (user: User → user: User | null).
+1. Login() signature changed (user: User to user: User or null).
    One caller in admin.ts still passes non-null. Fix the caller or
    revert the signature?
 
@@ -556,7 +539,7 @@ Unresolved: none
 ### Terse mode (opt-in)
 
 ```text
-Audited login.ts — 4 fixed, 1 decision needed. Tests pass.
+Audited login.ts - 4 fixed, 1 decision needed. Tests pass.
 ```
 
 ---
@@ -569,7 +552,7 @@ Audited login.ts — 4 fixed, 1 decision needed. Tests pass.
 graph TB
     subgraph "Your Agent"
         A[LLM Context Window]
-        B[SKILL.md<br/>instructions]
+        B[SKILL.md instructions]
     end
 
     subgraph "AutoGuard Skill"
@@ -582,9 +565,9 @@ graph TB
     end
 
     subgraph "Optional Helpers"
-        I[scope.py<br/>blast radius]
-        J[audit.py<br/>run checks]
-        K[report.py<br/>format output]
+        I[scope.py - blast radius]
+        J[audit.py - run checks]
+        K[report.py - format output]
     end
 
     B --> C
@@ -633,7 +616,6 @@ AutoGuard/
 │   └── test_scope.py           # Scope resolver tests
 ├── .github/workflows/
 │   └── ci.yml
-├── BENCHMARKS.md
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── SECURITY.md
@@ -662,7 +644,7 @@ max_new_lines = 50
 # Timeout per audit round in seconds (default: 120)
 timeout_seconds = 120
 
-# Report style: "detailed" | "terse"
+# Report style: "detailed" or "terse"
 report_style = "detailed"
 
 # Skip specific categories entirely
@@ -683,31 +665,31 @@ All options are optional. Sensible defaults ship in `SKILL.md`.
 
 | Feature | AutoGuard | Linters | Tests | Static analyzers |
 |---|---|---|---|---|
-| Runs automatically after every edit | ✅ | ❌ | ❌ | ❌ |
-| Fixes its own mistakes | ✅ | ❌ | ❌ | ❌ |
-| Reports honestly what it can't fix | ✅ | ❌ | ❌ | ⚠️ partial |
-| Works with any agent | ✅ | ❌ | ❌ | ❌ |
-| No config needed | ✅ | ⚠️ usually | ✅ | ⚠️ usually |
-| Only audits blast radius | ✅ | ❌ | ❌ | ❌ |
-| Zero code to maintain | ✅ | ❌ | ❌ | ❌ |
-| Safety overrides built in | ✅ | ❌ | ❌ | ❌ |
+| Runs automatically after every edit | Yes | No | No | No |
+| Fixes its own mistakes | Yes | No | No | No |
+| Reports honestly what it cannot fix | Yes | No | No | Partial |
+| Works with any agent | Yes | No | No | No |
+| No config needed | Yes | Usually | Yes | Usually |
+| Only audits blast radius | Yes | No | No | No |
+| Zero code to maintain | Yes | No | No | No |
+| Safety overrides built in | Yes | No | No | No |
 
-The secret sauce: **AutoGuard is a behavior change, not a tool.** It works wherever your agent reads `SKILL.md`. No API keys, no proxies, no SDK, no config.
+The secret: **AutoGuard is a behavior change, not a tool.** It works wherever your agent reads `SKILL.md`. No API keys, no proxies, no SDK, no config.
 
 ---
 
-## The ChatPruner + AutoGuard Combo
+## The ChatPruner and AutoGuard Combo
 
 Two skills that pair naturally:
 
 | Skill | Problem it solves | How |
 |---|---|---|
-| **[ChatPruner](https://github.com/Daya180407/ChatPruner)** | Your agent re-reads your entire chat history on every prompt | Prunes irrelevant turns, keeps a silent ledger |
-| **AutoGuard** | Your agent says "done" without checking its own work | Audits every change, fixes what it introduced |
+| [ChatPruner](https://github.com/Daya180407/ChatPruner) | Your agent re-reads your entire chat history on every prompt | Prunes irrelevant turns, keeps a silent ledger |
+| AutoGuard | Your agent says "done" without checking its own work | Audits every change, fixes what it introduced |
 
-Together they form a **complete context + code hygiene toolkit**:
+Together they form a complete context and code hygiene toolkit:
 
-> ### *"Read less. Verify more."*
+> ### "Read less. Verify more."
 
 Install both in one command:
 
@@ -736,13 +718,13 @@ CI runs all three on every PR via `.github/workflows/ci.yml`.
 
 ## Roadmap
 
-- [x] v1.0.0 — Core SKILL.md + 8 categories + auto-fix policy
-- [x] v1.0.1 — Structural tests + CI workflow
-- [ ] v1.1.0 — Scope resolver in Python (`scripts/scope.py`)
-- [ ] v1.2.0 — Custom category definitions (user-supplied checks)
-- [ ] v1.3.0 — Integration with ChatPruner ledger (shared context)
-- [ ] v1.4.0 — IDE extension for audit visualization
-- [ ] v2.0.0 — Multi-agent shared audit protocol
+- [x] v1.0.0 - Core SKILL.md, 8 categories, auto-fix policy
+- [x] v1.0.1 - Structural tests and CI workflow
+- [ ] v1.1.0 - Scope resolver in Python (`scripts/scope.py`)
+- [ ] v1.2.0 - Custom category definitions (user-supplied checks)
+- [ ] v1.3.0 - Integration with ChatPruner ledger (shared context)
+- [ ] v1.4.0 - IDE extension for audit visualization
+- [ ] v2.0.0 - Multi-agent shared audit protocol
 
 Vote on the next feature in [Discussions](https://github.com/Daya180407/AutoGuard/discussions).
 
@@ -750,7 +732,7 @@ Vote on the next feature in [Discussions](https://github.com/Daya180407/AutoGuar
 
 ## Contributing
 
-Every contribution counts — from a typo fix in `SKILL.md` to a new category in `references/categories.md`.
+Every contribution counts, from a typo fix in `SKILL.md` to a new category in `references/categories.md`.
 
 <table>
 <tr>
@@ -771,7 +753,7 @@ Every contribution counts — from a typo fix in `SKILL.md` to a new category in
 </td>
 <td align="center">
 <a href="https://github.com/Daya180407/AutoGuard/fork">
-<img src="https://img.shields.io/badge/Fork_%26_PR-22c55e?style=for-the-badge&labelColor=0f172a" alt="Fork"/>
+<img src="https://img.shields.io/badge/Fork_and_PR-22c55e?style=for-the-badge&labelColor=0f172a" alt="Fork"/>
 </a>
 </td>
 </tr>
@@ -805,7 +787,7 @@ Report vulnerabilities to [dayasagarkumar8164@gmail.com](mailto:dayasagarkumar81
 
 ## License
 
-MIT — see [`LICENSE`](./LICENSE). Fork it, ship it, make it yours.
+MIT. See [`LICENSE`](./LICENSE). Fork it, ship it, make it yours.
 
 ---
 
@@ -823,12 +805,12 @@ If AutoGuard saved you a production incident, or even just a frustrating debuggi
   <img src="https://img.shields.io/badge/Buy_me_a_coffee-5F7FFF?style=for-the-badge&logo=buymeacoffee&logoColor=white&labelColor=0f172a" alt="Buy me a coffee"/>
 </a>
 &nbsp;&nbsp;
-<a href="https://twitter.com/intent/tweet?text=I%20just%20installed%20AutoGuard%20%E2%80%94%20a%20skill%20that%20audits%20and%20auto-fixes%20AI%20agent%20code%20changes%20before%20it%20says%20done.&url=https://github.com/Daya180407/AutoGuard">
-  <img src="https://img.shields.io/badge/Share_on_X-000000?style=for-the-badge&logo=x&logoColor=white&labelColor=0f172a" alt="Share"/>
+<a href="https://twitter.com/intent/tweet?text=I%20just%20installed%20AutoGuard%2C%20a%20skill%20that%20audits%20and%20auto-fixes%20AI%20agent%20code%20changes%20before%20it%20says%20done.&url=https://github.com/Daya180407/AutoGuard">
+  <img src="https://img.shields.io/badge/Share_on_X-000000?style=for-the-badge&logo=x&logoColor=white&labelColor=0f172a" alt="Share on X"/>
 </a>
 &nbsp;&nbsp;
 <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://github.com/Daya180407/AutoGuard">
-  <img src="https://img.shields.io/badge/Share_on_LinkedIn-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=0f172a" alt="Share"/>
+  <img src="https://img.shields.io/badge/Share_on_LinkedIn-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=0f172a" alt="Share on LinkedIn"/>
 </a>
 
 </div>
@@ -859,7 +841,7 @@ If AutoGuard saved you a production incident, or even just a frustrating debuggi
 </td>
 <td align="center" width="33%">
 <h3>Zero excuses</h3>
-<sub>If it can't fix something, it says so — honestly.</sub>
+<sub>If it cannot fix something, it says so honestly.</sub>
 </td>
 </tr>
 </table>
@@ -868,9 +850,9 @@ If AutoGuard saved you a production incident, or even just a frustrating debuggi
 
 <div align="center">
 
-### *"Your agent should not get to say 'done' until it can prove it."*
+### "Your agent should not get to say 'done' until it can prove it."
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:6366f1,50:8b5cf6,100:ef4444&height=120&section=footer&animation=fadeIn" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:6366f1,50:8b5cf6,100:ef4444&height=100&section=footer" width="100%"/>
 
 <sub>Built with coffee and the memory of every production incident that could have been caught.</sub>
 
