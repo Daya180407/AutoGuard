@@ -1,6 +1,8 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:ef4444,50:8b5cf6,100:6366f1&height=200&section=header&text=AutoGuard&fontSize=72&fontColor=ffffff&fontAlignY=38&desc=Your%20agent%20fixes%20bugs%20you%20didn%27t%20know%20existed&descAlignY=60&descSize=18" width="100%"/>
+<h1>AutoGuard</h1>
+
+<p><strong>Your agent fixes bugs you didn't know existed</strong></p>
 
 <br/>
 
