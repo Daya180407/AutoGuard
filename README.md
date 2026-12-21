@@ -408,14 +408,6 @@ mkdir -p ~/.claude/skills/autoguard
 cp AutoGuard/SKILL.md ~/.claude/skills/autoguard/
 ```
 
-### Option 3 - Install both skills together
-
-If you already use [ChatPruner](https://github.com/Daya180407/ChatPruner), install both in one command:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/Daya180407/AutoGuard/main/install.sh | bash -s -- --with-chatpruner
-```
-
 ---
 
 ## Usage
@@ -455,20 +447,28 @@ That is it. User only reads the outcome, not the process.
 
 ### When AutoGuard activates
 
-| Trigger | Behavior |
-|---|---|
-| Agent writes or edits code | Full audit (all 8 categories) |
-| Agent is about to say "done", "fixed", or "complete" | Quick check (categories 1, 2, 3) |
-| User says "audit", "verify", "check" | Full audit |
-| Trivial change (typo, comment, rename) | Skip. Zero ceremony |
-| Pure Q&A, no code change | Skip |
+Apply the first matching rule. A bypass phrase wins over every other rule in the same message.
+
+| Step | Trigger | Behavior |
+|---|---|---|
+| 1 | User message contains a bypass phrase | Skip audit for this turn. Do not mention the skip. |
+| 2 | No code file was written or edited this turn | Normal response; no audit unless the user gives an explicit trigger |
+| 3 | Trivial change only (typo, comment, rename, formatting) | Skip audit. Zero ceremony. |
+| 4 | Agent is about to say "done", "fixed", or "complete" | Quick check (categories 1, 2, 3 only) |
+| 5 | Agent wrote or edited code | Full audit (all 8 categories) |
+| 6 | User says "audit", "verify", or "check" | Full audit |
+
+- An explicit audit trigger runs a full audit even when no file changed this turn. Step 2 applies only when there is no trigger.
+- A code edit always gets the full audit before a completion claim. Step 4 never downgrades a code edit to a quick check.
+- When unsure whether a change is trivial, treat it as a coding change.
+- Match trigger words by intent: "check the docs for the port number" is not an audit trigger.
 
 ### Explicit triggers
 
 Say any of these in your prompt:
 
 - `"audit this"` - full audit
-- `"verify before done"` - quick check
+- `"verify before done"` - full audit before any completion claim
 - `"check my work"` - full audit
 - `"don't say done yet"` - full audit before any completion claim
 
@@ -476,7 +476,7 @@ Say any of these in your prompt:
 
 - Trivial changes with no code impact
 - Pure discussion, no edits
-- When you say `"skip audit"` (safety override)
+- When you say a bypass phrase: `"skip audit"`, `"don't audit"`, `"no audit needed"`, `"just ship it"`, or `"no need to verify"`. A bypass lasts one turn and beats any trigger in the same message.
 
 ---
 
@@ -617,10 +617,6 @@ AutoGuard/
 │   ├── triggers.md             # All trigger phrases
 │   ├── examples.md             # 5 before/after transcripts
 │   └── anti-patterns.md        # What NOT to do
-├── examples/
-│   ├── clean.txt               # Nothing found
-│   ├── auto-fixed.txt          # Everything fixed
-│   └── decision-needed.txt     # One issue for user
 ├── tests/
 │   ├── test_skill.py           # Structural tests
 │   └── test_scope.py           # Scope resolver tests
@@ -663,8 +659,8 @@ skip_categories = ["dead_code"]
 # Extra files to always include in scope
 always_in_scope = ["pyproject.toml", "package.json"]
 
-# Phrases that bypass AutoGuard for one turn
-bypass_phrases = ["skip audit", "don't audit", "no audit needed"]
+# Extra phrases that bypass AutoGuard for one turn (the five defaults always work)
+bypass_phrases = ["skip audit", "don't audit", "no audit needed", "just ship it", "no need to verify"]
 ```
 
 All options are optional. Sensible defaults ship in `SKILL.md`.
@@ -697,15 +693,11 @@ Two skills that pair naturally:
 | [ChatPruner](https://github.com/Daya180407/ChatPruner) | Your agent re-reads your entire chat history on every prompt | Prunes irrelevant turns, keeps a silent ledger |
 | AutoGuard | Your agent says "done" without checking its own work | Audits every change, fixes what it introduced |
 
-Together they form a complete context and code hygiene toolkit:
+Together they form a context and code hygiene toolkit:
 
 > ### "Read less. Verify more."
 
-Install both in one command:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/Daya180407/AutoGuard/main/install.sh | bash -s -- --with-chatpruner
-```
+Install AutoGuard with the installation steps above. Install ChatPruner separately from its repository. The AutoGuard installer does not install ChatPruner.
 
 ---
 
@@ -718,23 +710,28 @@ pytest tests/
 # Structural check on SKILL.md
 python scripts/lint_skill.py SKILL.md
 
-# Dry-run the audit on a sample repo
-python scripts/audit.py --dry-run examples/sample-repo/
+# Dry-run helper checks on a changed file
+python scripts/audit.py . --dry-run --changed tests/test_skill.py
 ```
 
-CI runs all three on every PR via `.github/workflows/ci.yml`.
+CI runs the lint check and pytest on Python 3.11 and 3.12 for every push and pull request via `.github/workflows/ci.yml`.
 
 ---
 
 ## Roadmap
 
-- [x] v1.0.0 - Core SKILL.md, 8 categories, auto-fix policy
-- [x] v1.0.1 - Structural tests and CI workflow
-- [ ] v1.1.0 - Scope resolver in Python (`scripts/scope.py`)
-- [ ] v1.2.0 - Custom category definitions (user-supplied checks)
-- [ ] v1.3.0 - Integration with ChatPruner ledger (shared context)
-- [ ] v1.4.0 - IDE extension for audit visualization
-- [ ] v2.0.0 - Multi-agent shared audit protocol
+- [x] v1.0.0 - Core `SKILL.md`, 8 categories, auto-fix policy, helper scripts (`scope.py`, `audit.py`, `report.py`, `lint_skill.py`), reference guides, structural tests, and CI workflow
+
+Not in v1.0.0 (candidates for v1.1.0 and beyond):
+
+- Audit history persistence across sessions
+- Custom user-defined categories
+- ChatPruner ledger integration
+- IDE extensions
+- Multi-agent coordination
+- Web dashboard or UI
+- Automatic git commits and PR creation
+- Slack or Discord notifications
 
 Vote on the next feature in [Discussions](https://github.com/Daya180407/AutoGuard/discussions).
 
